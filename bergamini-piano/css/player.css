@@ -1,0 +1,83 @@
+/* ============================================================
+   Player Styles – player.css
+   ============================================================ */
+
+/* Barra in fondo visibile e compatta */
+
+/* Disattiva i pulsanti RH/LH ovunque */
+.midi-btn-hand,
+.midi-btn-rh,
+.midi-btn-lh { display: none !important; }
+
+#midiPlayer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1030;
+}
+#midiPlayer .btn {
+  min-width: 2.25rem;
+}
+#midiTempo {
+  width: 160px;
+}
+
+/* contenitore tastiera */
+#pianoKeys { width: 100%; }
+#pianoKeys .pk-scroller { width: 100%; }
+#pianoKeys .pk-canvas { display: inline-block; }
+
+/* stile tasti */
+.pk-white { fill:#fff; stroke:#444; stroke-width:0.8; }
+.pk-black { fill:#111; stroke:#000; stroke-width:0.6; }
+
+/* highlight */
+.pk.active.pk-white { fill:#bcdcff; }
+.pk.active.pk-black { fill:#4ea3ff; }
+
+/* evita che gli stroke si assottiglino/ingrossino col resize */
+.pk-white, .pk-black, .pk-edge { vector-effect: non-scaling-stroke; }
+
+/* stile del bordo destro */
+.pk-edge { stroke:#444; stroke-width:0.8; shape-rendering:crispEdges; }
+
+
+/* Icona play piccola accanto al link MIDI */
+.midi-small-play {
+  border: none;
+  background: none;
+  cursor: pointer;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+.midi-small-play i {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* Bottoni RH / LH / BOTH */
+.midi-btn-hand {
+  border: none;
+  background: none;
+  cursor: pointer;
+  margin-left: 0.35rem;
+}
+.midi-btn-hand span {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.3rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+.midi-btn-rh span {
+  background: #e7f1ff;
+}
+.midi-btn-lh span {
+  background: #eaf9ea;
+}
+.midi-btn-both span {
+  background: #f6f6f6;
+}
+.midi-btn-hand:hover span {
+  filter: brightness(0.95);
+}

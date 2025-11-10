@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MIDI Piano</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/layout.css">
+	<link rel="stylesheet" href="css/player.css">
+	
+
+
+  </head>
+  <body class="bg-white">
+    <!-- Top brand bar to echo original design -->
+    <div class="brand-bar">
+      <div class="container">
+        <h1>MIDI Piano</h1>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-semibold" href="#">Clementi</a>
+      </div>
+    </nav>
+
+    <main class="container my-4" id="main">
+      <div class="row g-4">
+        <!-- Sidebar: collapses into offcanvas on small screens; shown on lg+ -->
+        <aside class="col-12 col-lg-3">
+          <div class="card shadow-sm sidebar">
+            <div class="card-body">
+              <h6 class="text-uppercase text-muted fw-bold small">Compositori classica</h6>
+              <div class="row row-cols-2 row-cols-md-1 g-1">
+                <div class="col"><a href="bach.html">Bach</a></div>
+                <div class="col"><a href="beethoven.html">Beethoven</a></div>
+                <div class="col"><a href="burgmuller.html">Burgmueller</a></div>
+                <div class="col"><a href="clementi.html">Clementi</a></div>
+    	         <div class="col"><a href="schumann.html">Schumann</a></div>
+                <div class="col"><a href="tschaikovsky.html">Tchaikovsky</a></div>
+              </div>
+            </div>
+          </div>
+          
+<div class="card shadow-sm sidebar mt-3">
+  <div class="card-body">
+    <h6 class="text-uppercase text-muted fw-bold small">Speciale</h6>
+    <div class="row row-cols-2 row-cols-md-1 g-1">
+      <div class="col"><strong>Natale 2025</strong></div>
+      <div class="col">
+        <a href="christmas.html" aria-label="Speciale Natale 2025">🎄 Canzoni di Natale</a>
+      </div>
+    </div>
+  </div>
+</div>
+        </aside>
+
+	 <section class="col-12 col-lg-9">
+          
+          <h2 class="h5 text-secondary">Album per la gioventù, Op. 39</h2>
+
+          <div class="table-responsive">
+  <table class="table table-striped table-hover table-sm align-middle">
+    <thead class="table-light">
+      <tr>
+        <th scope="col">Brano</th>
+        <th scope="col">Durata</th>
+        <th scope="col">MIDI</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+                  <td>La bambola malata</td>
+                  <td></td>
+               <td><a class="text-decoration-none" href="midi/Tchaikosky_la_bambola_malata.mid" download aria-label="Scarica MIDI" rel="noopener" title="Scarica MIDI">
+    				<i class="bi bi-download"></i></a></td>
+     </tr>
+                         
+         
+    </tbody>
+  </table>
+</div>
+
+		  <hr class="my-4">
+          <div class="table-responsive mt-4">
+ 			 <div id="pianoKeys"></div>
+		  </div>
+		  
+		
+          <hr class="my-4">
+          <section id="about" class="small text-muted">
+            <p>
+              <a rel="license" href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.en" class="me-2"><img alt="Creative Commons License" src="http://i.creativecommons.org/l/by-sa/3.0/de/88x31.png" style="height:1.25rem;width:auto;border:0"></a>
+            </p>
+            <p class="mb-0">Copyright © 2025 by Davide Bergamini</p>
+          </section>
+        </section>
+        
+</div>
+  
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+ 	<!-- Librerie Tone -->
+	<script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/soundfont-player@0.12.0/dist/soundfont-player.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/@tonejs/midi@2.0.28/build/Midi.js"></script>
+	
+	<!-- Script del progetto -->
+<script src="js/player.js" defer></script>
+<script src="js/sidebar.js" defer></script>
+<script src="js/midi-duration.js" defer></script>
+<script src="js/keyboard.js" defer></script>
+	
+
+
+<!-- Barra player -->
+<div id="midiPlayer" class="card shadow-sm mx-2 mb-2">
+  <div class="card-body d-flex flex-wrap align-items-center gap-2">
+    <strong id="midiTitle" class="me-2">MIDI Player</strong>
+    <button id="midiPlayPause" class="btn btn-primary btn-sm" aria-label="Play/Pause">▶︎</button>
+    <button id="midiStop" class="btn btn-outline-secondary btn-sm" aria-label="Stop">■</button>
+    <button id="midiRepeat" class="btn btn-outline-secondary btn-sm" aria-pressed="false" aria-label="Repeat disattivato" title="Repeat"> <i class="bi bi-repeat"></i></button>
+ 	<button id="midiCountIn" class="btn btn-outline-secondary btn-sm"
+        aria-pressed="false" aria-label="Count-in disattivato" title="Count-in">
+  1-bar Count-in
+</button>
+ 
+ 
+ 	<!-- METRONOME (SVG inline) -->
+<button id="midiMetronome" class="btn btn-outline-dark btn-sm"
+        aria-pressed="false" aria-label="Metronomo disattivato" title="Metronomo">
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+    <path d="M8 0a.5.5 0 0 1 .5.5v2.264l2.682.894a.5.5 0 0 1 .318.471v.871l2.027 7.533a.5.5 0 0 1-.482.632h-.913l.577 2.066a.5.5 0 0 1-.965.259l-.62-2.325H4.876l-.62 2.325a.5.5 0 1 1-.965-.259l.577-2.066h-.913a.5.5 0 0 1-.482-.632l2.027-7.533v-.871a.5.5 0 0 1 .318-.471L7.5 2.764V.5A.5.5 0 0 1 8 0Zm2.382 4.5L8 3.764 5.618 4.5v.5h4.764v-.5ZM4.97 6l-.724 2.69h7.508L11.03 6H4.97Z"/>
+  </svg>
+</button>
+
+
+    <div class="vr mx-2 d-none d-sm-block"></div>
+
+ 
+    <div class="vr mx-2 d-none d-sm-block"></div>
+
+    <span class="small text-muted">Tempo</span>
+    <button id="tempoDown" class="btn btn-outline-dark btn-sm" title="-5%">−</button>
+    <input id="midiTempo" type="range" min="20" max="240" value="120" step="1" />
+    <button id="tempoUp" class="btn btn-outline-dark btn-sm" title="+5%">+</button>
+    <span id="tempoLabel" class="small ms-1">100% (120 BPM)</span>
+
+    <div class="ms-auto small text-muted">
+      <span id="midiStatus">Pronto</span>
+    </div>
+  </div>
+</div>
+
+
+  </body>
+</html>
